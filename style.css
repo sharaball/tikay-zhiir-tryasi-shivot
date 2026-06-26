@@ -1,0 +1,172 @@
+:root{
+  --bg:#0a0a0a;
+  --card:#111;
+  --muted:#666;
+  --accent:#fff;
+  --radius:12px;
+  --gap:16px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%; overflow: hidden;}
+body{
+  margin:0;
+  background:var(--bg);
+  font-family: 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
+  -webkit-font-smoothing:antialiased;
+  display:flex;
+  align-items:stretch;
+  justify-content:stretch;
+  padding:0;
+}
+
+#app{
+  width:100%;
+  height:100%;
+  display:flex;
+  gap:var(--gap);
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:center;
+}
+
+#card{
+  background:var(--card);
+  width:100vw;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  position:relative;
+  cursor:pointer;
+  user-select: none;
+}
+
+#glitch-overlay {
+  position: absolute;
+  top:0; left:0; width:100%; height:100%;
+  background-image: url('загрузка — копия.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+  mix-blend-mode: color-dodge;
+}
+
+.glitch-active #glitch-overlay {
+  animation: glitch-flash 0.2s infinite;
+}
+
+@keyframes glitch-flash {
+  0% { opacity: 0.1; filter: invert(0) hue-rotate(0deg); }
+  50% { opacity: 0.4; filter: invert(1) hue-rotate(180deg); transform: scale(1.05) translate(5px, -5px); }
+  100% { opacity: 0.1; filter: invert(0) hue-rotate(360deg); }
+}
+
+#text{
+  margin:0;
+  color:#00ffcc;
+  text-align:center;
+  font-size:32px;
+  font-weight: 900;
+  text-transform: uppercase;
+  opacity:0;
+  transform: scale(0.5);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 20;
+}
+
+.showing{
+  opacity:1 !important;
+  transform: scale(1) !important;
+}
+
+.spawned{
+  position:absolute;
+  pointer-events:none;
+  opacity:0;
+  white-space:nowrap;
+  transform:translate(-50%,-50%) scale(0.5);
+  transition: opacity 0.3s ease, transform 3s cubic-bezier(0.1, 0.7, 1.0, 0.1);
+  will-change:transform, opacity;
+  z-index: 10;
+}
+
+.spawned.visible{
+  opacity:1;
+}
+
+.shake {
+  animation: shake 0.1s ease-in-out;
+}
+
+@keyframes shake {
+  0% { transform: translate(2px, 1px) rotate(0deg); }
+  10% { transform: translate(-1px, -2px) rotate(-1deg); }
+  20% { transform: translate(-3px, 0px) rotate(1deg); }
+  30% { transform: translate(3px, 2px) rotate(0deg); }
+  40% { transform: translate(1px, -1px) rotate(1deg); }
+  50% { transform: translate(-1px, 2px) rotate(-1deg); }
+  60% { transform: translate(-3px, 1px) rotate(0deg); }
+  70% { transform: translate(3px, 1px) rotate(-1deg); }
+  80% { transform: translate(-1px, -1px) rotate(1deg); }
+  90% { transform: translate(1px, 2px) rotate(0deg); }
+  100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
+
+.arg-mode {
+  filter: grayscale(1) contrast(2) brightness(0.8);
+  background: #000 !important;
+}
+
+#controls {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  opacity: 0.15;
+  transition: opacity 0.3s;
+  background: rgba(0,0,0,0.4);
+  padding: 8px;
+  border-radius: 8px;
+  backdrop-filter: blur(4px);
+}
+
+#controls:hover {
+  opacity: 1;
+}
+
+#prefab-toggle { cursor: pointer; display: flex; align-items: center; }
+#prefab-toggle input { display: none; }
+.toggle-dot { display: block; width: 14px; height: 14px; background: #333; border-radius: 50%; border: 1px solid #444; }
+#prefab-toggle input:checked + .toggle-dot { background: #00ffcc; box-shadow: 0 0 8px #00ffcc; }
+
+.control-item { display: flex; align-items: center; gap: 6px; }
+.ctrl-label { font-size: 9px; color: #666; font-family: monospace; }
+
+#randomness-slider, #mega-slider {
+  width: 80px; height: 4px; -webkit-appearance: none; background: #333; outline: none; border-radius: 2px;
+}
+#randomness-slider::-webkit-slider-thumb, #mega-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 12px; height: 12px; background: #00ffcc; border-radius: 50%; cursor: pointer;
+}
+
+#mega-input {
+  width: 45px;
+  background: #111;
+  border: 1px solid #333;
+  color: #00ffcc;
+  font-size: 10px;
+  border-radius: 4px;
+  padding: 2px;
+}
+
+@media (max-width:420px){
+  #text { font-size: 24px; }
+}
